@@ -7,6 +7,11 @@ A learning project: a computer vision model (EfficientNet-B0, PyTorch) that clas
 ## Why
 Diabetic retinopathy is a leading cause of preventable blindness. Early screening saves vision, but many regions lack eye specialists. AI-assisted screening can help prioritize the patients who need urgent care.
 
+## Demo
+![Demo](screenshots/demo.png)
+
+The app shows the predicted grade, a traffic-light recommendation (🟢 / 🟡 / 🔴) and a Grad-CAM heatmap highlighting the regions that drove the prediction. When the model is less than 70% confident, it warns that a specialist should review the image.
+
 ## Results
 - Dataset: [APTOS 2019 Blindness Detection](https://www.kaggle.com/competitions/aptos2019-blindness-detection) (3,662 labeled images)
 - Model: EfficientNet-B0 (transfer learning), ~4M parameters, 224×224 input
@@ -26,7 +31,7 @@ Diabetic retinopathy is a leading cause of preventable blindness. Early screenin
 | File | Purpose |
 |---|---|
 | `train_kaggle.py` | Training script (run in a Kaggle notebook with a GPU) |
-| `app.py` | Local Gradio app: upload a photo, get the predicted grade |
+| `app.py` | Local Gradio app: upload a photo, get the predicted grade, a recommendation and a Grad-CAM heatmap |
 | `requirements.txt` | Python dependencies for the app |
 
 ## How to use
@@ -42,10 +47,9 @@ Diabetic retinopathy is a leading cause of preventable blindness. Early screenin
 The trained weights and the APTOS images are not included in this repository (competition data rules).
 
 ## Next steps
-- Grad-CAM heatmaps to show which regions drive the prediction
 - Sensitivity / specificity and confusion matrix evaluation
 - External validation on another dataset (e.g. Messidor-2, IDRiD)
-- Better preprocessing and higher image resolution
+- Better preprocessing (crop around the eye, remove the black border) and higher image resolution
 
 ## Author
 Achref Mehri — [github.com/ashrefmehri](https://github.com/ashrefmehri)
