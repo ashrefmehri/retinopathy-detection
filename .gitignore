@@ -1,0 +1,17 @@
+# Trained model weights
+*.pth
+
+# Test images (APTOS data: do not republish)
+*.png
+*.jpg
+*.jpeg
+!screenshots/*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Gradio
+.gradio/
+flagged/
